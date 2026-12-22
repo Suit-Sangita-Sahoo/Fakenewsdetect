@@ -1,0 +1,25 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# JavaScript / frontend build output
+node_modules/
+dist/
+
+# Local tooling and operating system files
+.pytest_cache/
+pytest-cache-files-*/
+AI_Fake_News_Claim_Fact_Checker/
+.ruff_cache/
+.mypy_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

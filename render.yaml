@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: clearsignal-api
+    runtime: python
+    buildCommand: python -m pip install -r src/backend/requirements.txt
+    startCommand: uvicorn src.backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.4
+      - key: MONGODB_URI
+        sync: false
+      - key: DATABASE_NAME
+        value: fact_checker
+      - key: FRONTEND_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: AUTH_COOKIE_SECURE
+        value: "true"
+      - key: REQUIRE_PROXY_AUTH
+        value: "true"
+      - key: ORIGIN_PROXY_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash
+      - key: FACTCHECK_API_KEY
+        sync: false
+      - key: NEWSDATA_API_KEY
+        sync: false
