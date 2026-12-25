@@ -60,6 +60,22 @@ def test_analysis_service_returns_valid_evidence_backed_report() -> None:
     assert result.score == 100
 
 
+def test_verified_true_claim_reaches_full_score_with_standard_encyclopedia_source() -> None:
+    source = EvidenceSource(
+        source_id="source-1",
+        title="Country overview",
+        url="https://en.wikipedia.org/wiki/Example",
+        snippet="The country is a democracy.",
+        quality=0.45,
+        source_type="wikipedia",
+    )
+    service = AnalysisService(Settings(), model=StubModel(), retriever=StubRetriever([source]))
+    result = asyncio.run(service.analyze(ARTICLE))
+    assert result.claims[0].verdict == "True"
+    assert result.score == 100
+    assert result.label == "Higher credibility"
+
+
 def test_claim_without_retrieved_evidence_is_unverified() -> None:
     service = AnalysisService(Settings(), model=StubModel(), retriever=StubRetriever())
     result = asyncio.run(service.analyze(ARTICLE))

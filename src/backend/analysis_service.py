@@ -292,6 +292,12 @@ class AnalysisService:
             return None, "Not enough evidence"
         verdict_points = {"True": 100.0, "False": 0.0, "Misleading": 35.0, "Unverified": None}
         scored_claims = [item for item in claims if item["verdict"] != "Unverified"]
+        if len(scored_claims) == len(claims) and all(item["verdict"] == "True" for item in scored_claims):
+            penalties = {"bias": 2, "clickbait": 4, "emotional_manipulation": 4, "logical_fallacy": 3}
+            language_penalty = min(25, sum(penalties[flag.type] for flag in flags))
+            score = max(0, 100 - language_penalty)
+            label = "Higher credibility" if score >= 80 else "Mixed credibility"
+            return score, label
         verdict_score = sum(verdict_points[item["verdict"]] for item in scored_claims) / len(scored_claims)
         cited_urls = {source["url"] for claim in scored_claims for source in claim["sources"]}
         cited_quality = [source.quality for claim_sources in evidence for source in claim_sources if source.url in cited_urls]
